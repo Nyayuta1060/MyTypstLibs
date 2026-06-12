@@ -1,0 +1,56 @@
+[
+  {
+    "name": "Typst Report Lib",
+    "package": "report",
+    "version": "0.0.0",
+    "status": "Development",
+    "kind": "Report",
+    "summary": "日本語レポート向けの小さなテンプレート。本文設定、タイトルページ、目次、付録を提供します。",
+    "tags": [
+      "report",
+      "japanese",
+      "template",
+      "toc",
+      "appendix"
+    ],
+    "features": [
+      "A4 レポート向け既定値",
+      "概要つきタイトルページ",
+      "目次 helper",
+      "付録 helper"
+    ],
+    "install": "#import \"@local/report:0.0.0\": *",
+    "localCheck": "typst compile --root report report/examples/basic.typ /tmp/report-basic-example.pdf",
+    "repoPath": "https://github.com/Nyayuta1060/TypstReportLib",
+    "docsPath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/docs/index.md",
+    "apiPath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/docs/api.md",
+    "examplePath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/examples/basic.typ"
+  },
+  {
+    "name": "Typst Slide Lib",
+    "package": "slide",
+    "version": "0.0.0",
+    "status": "Development",
+    "kind": "Slide",
+    "summary": "Polylux を使った日本語スライド向けテンプレート。タイトル、章区切り、画像出典 helper を提供します。",
+    "tags": [
+      "slide",
+      "japanese",
+      "polylux",
+      "presentation",
+      "image"
+    ],
+    "features": [
+      "16:9 スライド向け既定値",
+      "タイトルスライド",
+      "セクションスライド",
+      "画像出典 helper"
+    ],
+    "install": "#import \"@preview/polylux:0.4.0\" as pl\n#import \"@local/slide:0.0.0\": *",
+    "localCheck": "typst compile --root slide slide/examples/basic.typ /tmp/slide-basic-example.pdf",
+    "repoPath": "https://github.com/Nyayuta1060/TypstSlideLib",
+    "docsPath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/docs/index.md",
+    "apiPath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/docs/api.md",
+    "examplePath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/examples/basic.typ"
+  }
+]

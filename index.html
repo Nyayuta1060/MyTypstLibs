@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typst Lib Catalog</title>
+  <meta name="description" content="Nyayuta の Typst ライブラリ一覧とドキュメント導線。">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Typst Lib Catalog home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span>
+          <strong>Typst Lib Catalog</strong>
+          <small>日本語 Typst ライブラリの入口</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#libraries">Libraries</a>
+        <a href="#compare">Compare</a>
+        <a href="#workflow">Workflow</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Typst package workspace</p>
+          <h1 id="hero-title">Typst Lib Catalog</h1>
+          <p class="lead">ライブラリの用途、導入方法、詳細ドキュメントへのリンクを一箇所にまとめるためのポータルです。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#libraries">ライブラリを見る</a>
+            <a class="button secondary" href="#workflow">運用方針</a>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="Catalog summary">
+          <div>
+            <span class="metric" id="library-count">0</span>
+            <span class="metric-label">libraries</span>
+          </div>
+          <div>
+            <span class="metric">0.0.0</span>
+            <span class="metric-label">local package version</span>
+          </div>
+          <div>
+            <span class="metric">Pages</span>
+            <span class="metric-label">static portal ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="libraries" aria-labelledby="libraries-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Libraries</p>
+          <h2 id="libraries-title">ライブラリ一覧</h2>
+        </div>
+        <div class="toolbar" role="search">
+          <label class="search-box">
+            <span>Search</span>
+            <input id="search" type="search" placeholder="report, slide, toc..." autocomplete="off">
+          </label>
+          <div class="segmented" aria-label="Filter libraries by kind">
+            <button type="button" class="segment active" data-filter="all">All</button>
+            <button type="button" class="segment" data-filter="Report">Report</button>
+            <button type="button" class="segment" data-filter="Slide">Slide</button>
+          </div>
+        </div>
+      </div>
+      <div class="library-grid" id="library-grid" aria-live="polite"></div>
+      <p class="empty-state" id="empty-state" hidden>該当するライブラリがありません。</p>
+    </section>
+
+    <section class="section band" id="compare" aria-labelledby="compare-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Compare</p>
+          <h2 id="compare-title">用途比較</h2>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Use case</th>
+              <th>Main helpers</th>
+              <th>Primary docs</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="workflow" aria-labelledby="workflow-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Workflow</p>
+          <h2 id="workflow-title">ドキュメント運用</h2>
+        </div>
+      </div>
+      <div class="workflow-grid">
+        <article class="workflow-item">
+          <span class="step">1</span>
+          <h3>各 repo の docs を正本にする</h3>
+          <p>API、使用例、設計メモはライブラリのコードと同じ repo で更新します。</p>
+        </article>
+        <article class="workflow-item">
+          <span class="step">2</span>
+          <h3>LibCatalog は入口にする</h3>
+          <p>一覧、比較、検索、横断的な導線だけをこのサイトに置きます。</p>
+        </article>
+        <article class="workflow-item">
+          <span class="step">3</span>
+          <h3>重複説明を避ける</h3>
+          <p>詳細説明は各 repo にリンクし、Catalog 側は要約とリンクに留めます。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Typst Lib Catalog</span>
+    <span>Generated from <code>data/libraries.json</code></span>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
