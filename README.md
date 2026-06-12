@@ -1,6 +1,6 @@
-# Typst Lib Catalog
+# Nyayuta Typst Libs
 
-Typst ライブラリ群の入口になる静的ポータルです。GitHub Pages では `index.html` を公開し、ライブラリごとの詳細情報は各 repo の `docs/` を正本にします。
+Nyayuta による自作 Typst ライブラリ集の入口になる静的ポータルです。GitHub Pages では `index.html` を公開し、ライブラリごとの詳細情報は各 repo の `docs/` を正本にします。
 
 ## Files
 

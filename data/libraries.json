@@ -5,7 +5,7 @@
     "version": "0.0.0",
     "status": "Development",
     "kind": "Report",
-    "summary": "日本語レポート向けの小さなテンプレート。本文設定、タイトルページ、目次、付録を提供します。",
+    "summary": "Nyayuta による自作 Typst ライブラリ。日本語レポート向けに本文設定、タイトルページ、目次、付録を提供します。",
     "tags": [
       "report",
       "japanese",
@@ -32,7 +32,7 @@
     "version": "0.0.0",
     "status": "Development",
     "kind": "Slide",
-    "summary": "Polylux を使った日本語スライド向けテンプレート。タイトル、章区切り、画像出典 helper を提供します。",
+    "summary": "Nyayuta による自作 Typst ライブラリ。Polylux を使った日本語スライド向けにタイトル、章区切り、画像出典 helper を提供します。",
     "tags": [
       "slide",
       "japanese",
