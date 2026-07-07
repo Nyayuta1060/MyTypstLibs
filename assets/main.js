@@ -28,6 +28,8 @@ function matchesLibrary(library) {
     library.summary,
     library.tags.join(' '),
     library.features.join(' '),
+    (library.changes || []).join(' '),
+    library.updated,
   ].map(normalize).join(' ');
 
   return haystack.includes(query);
@@ -70,6 +72,10 @@ function renderCard(library) {
   summary.className = 'summary';
   summary.textContent = library.summary;
 
+  const meta = document.createElement('div');
+  meta.className = 'card-meta';
+  meta.textContent = `Updated ${library.updated || 'unknown'} · ${library.status}`;
+
   const tags = document.createElement('ul');
   tags.className = 'tag-list';
   library.tags.forEach((tag) => {
@@ -87,6 +93,14 @@ function renderCard(library) {
     features.append(item);
   });
 
+  const changes = document.createElement('ul');
+  changes.className = 'change-list';
+  (library.changes || []).forEach((change) => {
+    const item = document.createElement('li');
+    item.textContent = change;
+    changes.append(item);
+  });
+
   const install = document.createElement('code');
   install.className = 'install-block';
   install.textContent = library.install;
@@ -100,7 +114,11 @@ function renderCard(library) {
     createLink(library.repoPath, 'Repo'),
   );
 
-  article.append(top, summary, tags, features, install, links);
+  article.append(top, meta, summary, tags, features);
+  if (changes.childElementCount > 0) {
+    article.append(changes);
+  }
+  article.append(install, links);
   return article;
 }
 

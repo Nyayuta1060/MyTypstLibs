@@ -15,7 +15,7 @@
     ],
     "features": [
       "A4 レポート向け既定値",
-      "概要つきタイトルページ",
+      "副題・概要つきタイトルページ",
       "目次 helper",
       "付録 helper"
     ],
@@ -24,7 +24,12 @@
     "repoPath": "https://github.com/Nyayuta1060/TypstReportLib",
     "docsPath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/docs/index.md",
     "apiPath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/docs/api.md",
-    "examplePath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/examples/basic.typ"
+    "examplePath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/examples/basic.typ",
+    "updated": "2026-07-07",
+    "changes": [
+      "タイトルページの角括弧表示を修正",
+      "タイトルページに副題オプションを追加"
+    ]
   },
   {
     "name": "Typst Slide Lib",
@@ -42,7 +47,7 @@
     ],
     "features": [
       "16:9 スライド向け既定値",
-      "タイトルスライド",
+      "調整可能なタイトルスライド",
       "セクションスライド",
       "画像出典 helper"
     ],
@@ -51,6 +56,10 @@
     "repoPath": "https://github.com/Nyayuta1060/TypstSlideLib",
     "docsPath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/docs/index.md",
     "apiPath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/docs/api.md",
-    "examplePath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/examples/basic.typ"
+    "examplePath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/examples/basic.typ",
+    "updated": "2026-07-07",
+    "changes": [
+      "タイトルスライドのサイズ・色・余白を調整可能に更新"
+    ]
   }
 ]

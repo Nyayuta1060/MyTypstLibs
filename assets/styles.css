@@ -331,8 +331,15 @@ h3 {
   color: var(--muted);
 }
 
+.card-meta {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .tag-list,
 .feature-list,
+.change-list,
 .link-row {
   display: flex;
   flex-wrap: wrap;
@@ -353,7 +360,8 @@ h3 {
   font-size: 12px;
 }
 
-.feature-list {
+.feature-list,
+.change-list {
   display: grid;
   gap: 6px;
 }
@@ -366,6 +374,22 @@ h3 {
   margin-right: 8px;
   border-radius: 50%;
   background: var(--green);
+}
+
+.change-list {
+  padding: 12px;
+  border-radius: 7px;
+  background: #fff8e8;
+}
+
+.change-list li::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--warm);
 }
 
 .install-block {
