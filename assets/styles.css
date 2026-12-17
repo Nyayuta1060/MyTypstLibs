@@ -294,6 +294,7 @@ h3 {
 
 .library-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 22px;
   border: 1px solid var(--line);
@@ -400,6 +401,19 @@ h3 {
   color: #f8fafb;
   background: #27323a;
   white-space: pre;
+}
+
+.copy-button {
+  margin-top: 8px;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.copy-status {
+  margin-inline-start: 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .link-row a {

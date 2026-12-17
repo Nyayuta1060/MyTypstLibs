@@ -46,10 +46,6 @@
             <span class="metric">0.0.0</span>
             <span class="metric-label">local package version</span>
           </div>
-          <div>
-            <span class="metric">Pages</span>
-            <span class="metric-label">static portal ready</span>
-          </div>
         </div>
       </div>
     </section>
@@ -62,18 +58,18 @@
         </div>
         <div class="toolbar" role="search">
           <label class="search-box">
-            <span>Search</span>
+            <span>検索</span>
             <input id="search" type="search" placeholder="report, slide, toc..." autocomplete="off">
           </label>
           <div class="segmented" aria-label="Filter libraries by kind">
-            <button type="button" class="segment active" data-filter="all">All</button>
-            <button type="button" class="segment" data-filter="Report">Report</button>
-            <button type="button" class="segment" data-filter="Slide">Slide</button>
+            <button type="button" class="segment active" data-filter="all" aria-pressed="true">すべて</button>
+            <button type="button" class="segment" data-filter="Report" aria-pressed="false">Report</button>
+            <button type="button" class="segment" data-filter="Slide" aria-pressed="false">Slide</button>
           </div>
         </div>
       </div>
       <div class="library-grid" id="library-grid" aria-live="polite"></div>
-      <p class="empty-state" id="empty-state" hidden>該当するライブラリがありません。</p>
+      <p class="empty-state" id="empty-state" role="status">ライブラリ一覧を読み込んでいます。</p>
     </section>
 
     <section class="section band" id="compare" aria-labelledby="compare-title">

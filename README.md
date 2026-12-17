@@ -6,7 +6,7 @@ Nyayuta による自作 Typst ライブラリ集の入口になる静的ポー�
 
 - `index.html`: GitHub Pages 用の入口
 - `assets/styles.css`: サイトの見た目
-- `assets/main.js`: 検索、絞り込み、比較表の生成
+- `assets/main.js`: 検索、絞り込み、インポート文のコピー、比較表の生成
 - `data/libraries.json`: ライブラリ一覧のデータ
 
 ## Local Preview
@@ -16,3 +16,7 @@ Nyayuta による自作 Typst ライブラリ集の入口になる静的ポー�
 ```sh
 python3 -m http.server 8000 --directory LibCatalog
 ```
+
+## GitHub Pages
+
+[公開サイト](https://nyayuta1060.github.io/MyTypstLibs/) は `Nyayuta1060/MyTypstLibs` の `main` ブランチのルートから配信します。[Pages の設定](https://github.com/Nyayuta1060/MyTypstLibs/settings/pages) では公開元に `Deploy from a branch`、ブランチに `main`、フォルダーに `/(root)` を指定します。

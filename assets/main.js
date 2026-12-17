@@ -1,5 +1,5 @@
 const state = {
-  libraries: [],
+  libraries: null,
   filter: 'all',
   query: '',
 };
@@ -12,7 +12,7 @@ const filterButtons = document.querySelectorAll('[data-filter]');
 const libraryCount = document.querySelector('#library-count');
 
 function normalize(value) {
-  return String(value || '').toLowerCase();
+  return String(value ?? '').normalize('NFKC').toLowerCase();
 }
 
 function matchesLibrary(library) {
@@ -32,7 +32,7 @@ function matchesLibrary(library) {
     library.updated,
   ].map(normalize).join(' ');
 
-  return haystack.includes(query);
+  return query.split(/\s+/).every((term) => haystack.includes(term));
 }
 
 function createLink(href, label) {
@@ -43,8 +43,10 @@ function createLink(href, label) {
 }
 
 function renderLibraries() {
+  if (!state.libraries) return;
   const visible = state.libraries.filter(matchesLibrary);
   libraryGrid.replaceChildren(...visible.map(renderCard));
+  emptyState.textContent = '該当するライブラリがありません。';
   emptyState.hidden = visible.length > 0;
 }
 
@@ -105,6 +107,28 @@ function renderCard(library) {
   install.className = 'install-block';
   install.textContent = library.install;
 
+  const installSection = document.createElement('div');
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'button secondary copy-button';
+  copy.textContent = 'インポート文をコピー';
+  copy.setAttribute('aria-label', `${library.package} のインポート文をコピー`);
+  const copyStatus = document.createElement('span');
+  copyStatus.className = 'copy-status';
+  copyStatus.setAttribute('role', 'status');
+  copy.addEventListener('click', async () => {
+    copyStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(library.install);
+      copyStatus.textContent = 'コピーしました。';
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(install);
+      copyStatus.textContent = 'インポート文を選択しました。手動でコピーできます。';
+    }
+  });
+  installSection.append(install, copy, copyStatus);
+
   const links = document.createElement('div');
   links.className = 'link-row';
   links.append(
@@ -118,7 +142,7 @@ function renderCard(library) {
   if (changes.childElementCount > 0) {
     article.append(changes);
   }
-  article.append(install, links);
+  article.append(installSection, links);
   return article;
 }
 
@@ -126,7 +150,12 @@ function renderComparison() {
   const rows = state.libraries.map((library) => {
     const row = document.createElement('tr');
     const name = document.createElement('td');
-    name.innerHTML = `<strong>${library.package}</strong><br><span class="package-name">${library.version}</span>`;
+    const packageName = document.createElement('strong');
+    packageName.textContent = library.package;
+    const version = document.createElement('span');
+    version.className = 'package-name';
+    version.textContent = library.version;
+    name.append(packageName, document.createElement('br'), version);
 
     const useCase = document.createElement('td');
     useCase.textContent = library.summary;
@@ -153,7 +182,10 @@ function bindEvents() {
   filterButtons.forEach((button) => {
     button.addEventListener('click', () => {
       state.filter = button.dataset.filter;
-      filterButtons.forEach((item) => item.classList.toggle('active', item === button));
+      filterButtons.forEach((item) => {
+        item.classList.toggle('active', item === button);
+        item.setAttribute('aria-pressed', String(item === button));
+      });
       renderLibraries();
     });
   });
@@ -162,6 +194,7 @@ function bindEvents() {
 async function init() {
   bindEvents();
   const response = await fetch('data/libraries.json');
+  if (!response.ok) throw new Error(`Library data request failed (${response.status})`);
   state.libraries = await response.json();
   libraryCount.textContent = state.libraries.length;
   renderLibraries();
