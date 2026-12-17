@@ -1,22 +1,21 @@
-# Nyayuta Typst Libs
+# Typst Libs
 
-Nyayuta による自作 Typst ライブラリ集の入口になる静的ポータルです。GitHub Pages では `index.html` を公開し、ライブラリごとの詳細情報は各 repo の `docs/` を正本にします。
+[公開サイト](https://nyayuta1060.github.io/MyTypstLibs/)
 
-## Files
-
-- `index.html`: GitHub Pages 用の入口
-- `assets/styles.css`: サイトの見た目
-- `assets/main.js`: 検索、絞り込み、インポート文のコピー、比較表の生成
-- `data/libraries.json`: ライブラリ一覧のデータ
-
-## Local Preview
-
-ブラウザで `index.html` を直接開くと `fetch` が制限される場合があります。ローカル確認では簡易サーバーを使います。
+## ローカル確認
 
 ```sh
-python3 -m http.server 8000 --directory LibCatalog
+python3 -m http.server 8000
 ```
+
+リポジトリのルートで実行し、http://localhost:8000/ を開きます。
+
+## 配布データ
+
+`data/libraries.json` の `versions` に配布版の `tag` または開発版の `commit` を登録します。配布版は GitHub Release の `<package>-<version>.tar.gz`、開発版はソースアーカイブ内の `dev/` を使います。先頭の版が既定です。
+
+`assets/install.sh` は Linux / macOS 用のコピーコマンドに埋め込まれます。インストール先は [Typst のローカルパッケージディレクトリ](https://github.com/typst/packages#local-packages) です。
 
 ## GitHub Pages
 
-[公開サイト](https://nyayuta1060.github.io/MyTypstLibs/) は `Nyayuta1060/MyTypstLibs` の `main` ブランチのルートから配信します。[Pages の設定](https://github.com/Nyayuta1060/MyTypstLibs/settings/pages) では公開元に `Deploy from a branch`、ブランチに `main`、フォルダーに `/(root)` を指定します。
+`main` のルートから配信します。[Pages の設定](https://github.com/Nyayuta1060/MyTypstLibs/settings/pages)

@@ -1,65 +1,31 @@
 [
   {
-    "name": "Typst Report Lib",
     "package": "report",
-    "version": "0.0.0",
-    "status": "Development",
-    "kind": "Report",
-    "summary": "Nyayuta による自作 Typst ライブラリ。日本語レポート向けに本文設定、タイトルページ、目次、付録を提供します。",
-    "tags": [
-      "report",
-      "japanese",
-      "template",
-      "toc",
-      "appendix"
-    ],
-    "features": [
-      "A4 レポート向け既定値",
-      "副題・概要つきタイトルページ",
-      "目次 helper",
-      "付録 helper"
-    ],
-    "install": "#import \"@local/report:0.0.0\": *",
-    "localCheck": "typst compile --root report report/examples/basic.typ /tmp/report-basic-example.pdf",
-    "repoPath": "https://github.com/Nyayuta1060/TypstReportLib",
-    "docsPath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/docs/index.md",
-    "apiPath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/docs/api.md",
-    "examplePath": "https://github.com/Nyayuta1060/TypstReportLib/blob/main/examples/basic.typ",
-    "updated": "2026-07-07",
-    "changes": [
-      "タイトルページの角括弧表示を修正",
-      "タイトルページに副題オプションを追加"
+    "summary": "日本語レポート用。表紙・目次・付録。",
+    "keywords": "レポート 日本語 template toc appendix",
+    "repository": "TypstReportLib",
+    "versions": [
+      {
+        "version": "0.0.0",
+        "commit": "b12af4d79b814361f53c4bd488f25c5f3bbc9aed"
+      }
     ]
   },
   {
-    "name": "Typst Slide Lib",
     "package": "slide",
-    "version": "0.0.0",
-    "status": "Development",
-    "kind": "Slide",
-    "summary": "Nyayuta による自作 Typst ライブラリ。Polylux を使った日本語スライド向けにタイトル、章区切り、画像出典 helper を提供します。",
-    "tags": [
-      "slide",
-      "japanese",
-      "polylux",
-      "presentation",
-      "image"
-    ],
-    "features": [
-      "16:9 スライド向け既定値",
-      "調整可能なタイトルスライド",
-      "セクションスライド",
-      "画像出典 helper"
-    ],
-    "install": "#import \"@preview/polylux:0.4.0\" as pl\n#import \"@local/slide:0.0.0\": *",
-    "localCheck": "typst compile --root slide slide/examples/basic.typ /tmp/slide-basic-example.pdf",
-    "repoPath": "https://github.com/Nyayuta1060/TypstSlideLib",
-    "docsPath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/docs/index.md",
-    "apiPath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/docs/api.md",
-    "examplePath": "https://github.com/Nyayuta1060/TypstSlideLib/blob/main/examples/basic.typ",
-    "updated": "2026-07-07",
-    "changes": [
-      "タイトルスライドのサイズ・色・余白を調整可能に更新"
+    "summary": "Polylux 用。タイトルスライド・画像出典。",
+    "keywords": "スライド 発表 日本語 presentation image",
+    "repository": "TypstSlideLib",
+    "imports": "#import \"@preview/polylux:0.4.0\" as pl",
+    "versions": [
+      {
+        "version": "0.1.0",
+        "tag": "v0.1.0"
+      },
+      {
+        "version": "0.0.0",
+        "commit": "58995807a54cb7021ed6269272b9397c8c48fb7c"
+      }
     ]
   }
 ]

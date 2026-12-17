@@ -1,208 +1,185 @@
-const state = {
-  libraries: null,
-  filter: 'all',
-  query: '',
-};
+const catalog = document.querySelector('#library-list');
+const catalogStatus = document.querySelector('#catalog-status');
+const search = document.querySelector('#search');
+const panel = document.querySelector('#install');
+const versionSelect = document.querySelector('#version');
+const manual = document.querySelector('#manual');
+const installCode = document.querySelector('#install-code');
+const importCode = document.querySelector('#import-code');
+const copyStatus = document.querySelector('#copy-status');
+const copyButtons = document.querySelectorAll('[data-copy]');
 
-const libraryGrid = document.querySelector('#library-grid');
-const compareBody = document.querySelector('#compare-body');
-const emptyState = document.querySelector('#empty-state');
-const searchInput = document.querySelector('#search');
-const filterButtons = document.querySelectorAll('[data-filter]');
-const libraryCount = document.querySelector('#library-count');
+let libraries = [];
+let selectedLibrary;
+let installer;
 
 function normalize(value) {
-  return String(value ?? '').normalize('NFKC').toLowerCase();
+  return value.normalize('NFKC').toLowerCase();
 }
 
-function matchesLibrary(library) {
-  const query = normalize(state.query).trim();
-  const matchesFilter = state.filter === 'all' || library.kind === state.filter;
-  if (!matchesFilter) return false;
-  if (!query) return true;
-
-  const haystack = [
-    library.name,
-    library.package,
-    library.kind,
-    library.summary,
-    library.tags.join(' '),
-    library.features.join(' '),
-    (library.changes || []).join(' '),
-    library.updated,
-  ].map(normalize).join(' ');
-
-  return query.split(/\s+/).every((term) => haystack.includes(term));
+function versionLabel(release) {
+  return release.commit ? release.version + ' 開発版' : release.version;
 }
 
-function createLink(href, label) {
-  const anchor = document.createElement('a');
-  anchor.href = href;
-  anchor.textContent = label;
-  return anchor;
+function shellWord(value) {
+  return "'" + value.replaceAll("'", "'\\''") + "'";
 }
 
-function renderLibraries() {
-  if (!state.libraries) return;
-  const visible = state.libraries.filter(matchesLibrary);
-  libraryGrid.replaceChildren(...visible.map(renderCard));
-  emptyState.textContent = '該当するライブラリがありません。';
-  emptyState.hidden = visible.length > 0;
+function createLink(url, label) {
+  const link = document.createElement('a');
+  link.href = url;
+  link.textContent = label;
+  return link;
 }
 
-function renderCard(library) {
-  const article = document.createElement('article');
-  article.className = 'library-card';
+function renderInstall() {
+  const release = selectedLibrary.versions[versionSelect.selectedIndex];
+  const packageName = selectedLibrary.package;
+  const packageId = '@local/' + packageName + ':' + release.version;
+  const repoUrl = 'https://github.com/Nyayuta1060/' + selectedLibrary.repository;
+  const sourceArchive = Boolean(release.commit);
+  const archiveUrl = sourceArchive
+    ? repoUrl + '/archive/' + release.commit + '.tar.gz'
+    : repoUrl + '/releases/download/' + release.tag + '/' + packageName + '-' + release.version + '.tar.gz';
+  const archiveRoot = sourceArchive ? selectedLibrary.repository + '-' + release.commit + '/dev' : '.';
 
-  const top = document.createElement('div');
-  top.className = 'card-top';
+  document.querySelector('#package-id').textContent = packageId;
+  document.querySelector('#package-path').textContent = 'local/' + packageName + '/' + release.version + '/';
+  document.querySelector('#archive').href = archiveUrl;
+  document.querySelector('#manual-source').textContent = sourceArchive
+    ? '展開した dev/ の中身（typst.toml など）'
+    : '展開したファイル（typst.toml など）';
 
-  const titleWrap = document.createElement('div');
-  const packageName = document.createElement('div');
-  packageName.className = 'package-name';
-  packageName.textContent = `@local/${library.package}:${library.version}`;
-  const title = document.createElement('h3');
-  title.textContent = library.name;
-  titleWrap.append(packageName, title);
+  if (installer) {
+    const words = [installer, 'typst-install', packageName, release.version, archiveUrl, archiveRoot];
+    installCode.textContent = 'sh -c ' + words.map(shellWord).join(' ');
+  }
 
-  const badge = document.createElement('span');
-  badge.className = 'badge';
-  badge.textContent = library.kind;
-  top.append(titleWrap, badge);
+  importCode.textContent = [
+    selectedLibrary.imports,
+    '#import "' + packageId + '": *',
+  ].filter(Boolean).join('\n');
 
-  const summary = document.createElement('p');
-  summary.className = 'summary';
+  const links = document.querySelector('#package-links');
+  if (sourceArchive) {
+    const docs = repoUrl + '/blob/' + release.commit;
+    links.replaceChildren(
+      createLink(docs + '/docs/index.md', 'ドキュメント'),
+      createLink(docs + '/docs/api.md', 'API'),
+      createLink(docs + '/examples/basic.typ', '使用例'),
+      createLink(repoUrl, 'ソース'),
+    );
+  } else {
+    links.replaceChildren(
+      createLink(repoUrl + '/releases/tag/' + release.tag, 'リリース'),
+      createLink(repoUrl + '/tree/' + release.tag + '/dev', 'ソース'),
+    );
+  }
+
+  copyStatus.textContent = '';
+  copyButtons.forEach((button) => { button.textContent = 'コピー'; });
+}
+
+function selectLibrary(library) {
+  if (selectedLibrary === library) return;
+  selectedLibrary = library;
+  panel.hidden = !library;
+  catalog.querySelectorAll('button').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.package === library?.package));
+  });
+  if (!library) return;
+
+  const fixedVersion = document.querySelector('#fixed-version');
+  const onlyOneVersion = library.versions.length === 1;
+  document.querySelector('#version-control').hidden = onlyOneVersion;
+  fixedVersion.hidden = !onlyOneVersion;
+  fixedVersion.textContent = versionLabel(library.versions[0]);
+  versionSelect.replaceChildren(...library.versions.map((release) => {
+    const option = document.createElement('option');
+    option.textContent = versionLabel(release);
+    option.value = release.version;
+    return option;
+  }));
+  manual.open = !installer;
+  renderInstall();
+}
+
+function renderLibrary(library, isSelected) {
+  const button = document.createElement('button');
+  button.className = 'library-card';
+  button.type = 'button';
+  button.dataset.package = library.package;
+  button.setAttribute('aria-pressed', String(isSelected));
+
+  const name = document.createElement('strong');
+  name.className = 'library-name';
+  name.textContent = library.package;
+  const version = document.createElement('span');
+  version.className = 'library-version';
+  version.textContent = versionLabel(library.versions[0]);
+  const summary = document.createElement('span');
+  summary.className = 'library-summary';
   summary.textContent = library.summary;
 
-  const meta = document.createElement('div');
-  meta.className = 'card-meta';
-  meta.textContent = `Updated ${library.updated || 'unknown'} · ${library.status}`;
-
-  const tags = document.createElement('ul');
-  tags.className = 'tag-list';
-  library.tags.forEach((tag) => {
-    const item = document.createElement('li');
-    item.className = 'tag';
-    item.textContent = tag;
-    tags.append(item);
-  });
-
-  const features = document.createElement('ul');
-  features.className = 'feature-list';
-  library.features.forEach((feature) => {
-    const item = document.createElement('li');
-    item.textContent = feature;
-    features.append(item);
-  });
-
-  const changes = document.createElement('ul');
-  changes.className = 'change-list';
-  (library.changes || []).forEach((change) => {
-    const item = document.createElement('li');
-    item.textContent = change;
-    changes.append(item);
-  });
-
-  const install = document.createElement('code');
-  install.className = 'install-block';
-  install.textContent = library.install;
-
-  const installSection = document.createElement('div');
-  const copy = document.createElement('button');
-  copy.type = 'button';
-  copy.className = 'button secondary copy-button';
-  copy.textContent = 'インポート文をコピー';
-  copy.setAttribute('aria-label', `${library.package} のインポート文をコピー`);
-  const copyStatus = document.createElement('span');
-  copyStatus.className = 'copy-status';
-  copyStatus.setAttribute('role', 'status');
-  copy.addEventListener('click', async () => {
-    copyStatus.textContent = '';
-    try {
-      await navigator.clipboard.writeText(library.install);
-      copyStatus.textContent = 'コピーしました。';
-    } catch {
-      const selection = window.getSelection();
-      selection.selectAllChildren(install);
-      copyStatus.textContent = 'インポート文を選択しました。手動でコピーできます。';
+  button.append(name, version, summary);
+  button.addEventListener('click', () => {
+    selectLibrary(library);
+    if (matchMedia('(max-width: 700px)').matches) {
+      panel.scrollIntoView({block: 'start'});
     }
   });
-  installSection.append(install, copy, copyStatus);
-
-  const links = document.createElement('div');
-  links.className = 'link-row';
-  links.append(
-    createLink(library.docsPath, 'Docs'),
-    createLink(library.apiPath, 'API'),
-    createLink(library.examplePath, 'Example'),
-    createLink(library.repoPath, 'Repo'),
-  );
-
-  article.append(top, meta, summary, tags, features);
-  if (changes.childElementCount > 0) {
-    article.append(changes);
-  }
-  article.append(installSection, links);
-  return article;
+  return button;
 }
 
-function renderComparison() {
-  const rows = state.libraries.map((library) => {
-    const row = document.createElement('tr');
-    const name = document.createElement('td');
-    const packageName = document.createElement('strong');
-    packageName.textContent = library.package;
-    const version = document.createElement('span');
-    version.className = 'package-name';
-    version.textContent = library.version;
-    name.append(packageName, document.createElement('br'), version);
-
-    const useCase = document.createElement('td');
-    useCase.textContent = library.summary;
-
-    const helpers = document.createElement('td');
-    helpers.textContent = library.features.join(' / ');
-
-    const docs = document.createElement('td');
-    docs.append(createLink(library.docsPath, 'Docs'));
-
-    row.append(name, useCase, helpers, docs);
-    return row;
+function renderCatalog() {
+  const terms = normalize(search.value).trim().split(/\s+/);
+  const shown = libraries.filter((library) => {
+    const text = normalize([library.package, library.summary, library.keywords].join(' '));
+    return terms.every((term) => text.includes(term));
   });
+  const next = shown.includes(selectedLibrary) ? selectedLibrary : shown[0];
 
-  compareBody.replaceChildren(...rows);
+  catalog.replaceChildren(...shown.map((library) => renderLibrary(library, library === next)));
+  catalogStatus.hidden = shown.length > 0;
+  catalogStatus.textContent = '該当なし';
+  selectLibrary(next);
 }
 
-function bindEvents() {
-  searchInput.addEventListener('input', (event) => {
-    state.query = event.target.value;
-    renderLibraries();
-  });
-
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      state.filter = button.dataset.filter;
-      filterButtons.forEach((item) => {
-        item.classList.toggle('active', item === button);
-        item.setAttribute('aria-pressed', String(item === button));
-      });
-      renderLibraries();
-    });
-  });
+async function fetchFile(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(url + ': ' + response.status);
+  return response;
 }
 
 async function init() {
-  bindEvents();
-  const response = await fetch('data/libraries.json');
-  if (!response.ok) throw new Error(`Library data request failed (${response.status})`);
-  state.libraries = await response.json();
-  libraryCount.textContent = state.libraries.length;
-  renderLibraries();
-  renderComparison();
+  [libraries, installer] = await Promise.all([
+    fetchFile('data/libraries.json').then((response) => response.json()),
+    fetchFile('assets/install.sh').then((response) => response.text()).then((script) => script.trim()).catch(() => ''),
+  ]);
+  document.querySelector('#terminal').hidden = !installer;
+  document.querySelector('#installer-status').hidden = Boolean(installer);
+  search.addEventListener('input', renderCatalog);
+  versionSelect.addEventListener('change', renderInstall);
+  renderCatalog();
 }
+
+copyButtons.forEach((button) => {
+  button.addEventListener('click', async () => {
+    const code = document.getElementById(button.dataset.copy);
+    copyStatus.textContent = '';
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'コピー済み';
+      copyStatus.textContent = 'コピーしました。';
+    } catch {
+      window.getSelection()?.selectAllChildren(code);
+      button.textContent = '選択済み';
+      copyStatus.textContent = '選択したテキストを手動でコピーできます。';
+    }
+  });
+});
 
 init().catch((error) => {
   console.error(error);
-  emptyState.hidden = false;
-  emptyState.textContent = 'ライブラリ一覧の読み込みに失敗しました。';
+  catalogStatus.textContent = '一覧を読み込めませんでした。';
 });
