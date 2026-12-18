@@ -1,30 +1,54 @@
 [
   {
     "package": "report",
-    "summary": "日本語レポート用。表紙・目次・付録。",
-    "keywords": "レポート 日本語 template toc appendix",
+    "summary": "日本語レポート用。表紙・目次・図表・付録。",
+    "keywords": "レポート 日本語 template toc appendix 測定 コード",
     "repository": "TypstReportLib",
     "versions": [
       {
         "version": "0.0.0",
-        "commit": "b12af4d79b814361f53c4bd488f25c5f3bbc9aed"
+        "commit": "1cea78eeafec0a6c9d15d6a9bb74210281cd63ff"
       }
     ]
   },
   {
     "package": "slide",
-    "summary": "Polylux 用。タイトルスライド・画像出典。",
-    "keywords": "スライド 発表 日本語 presentation image",
+    "summary": "Polylux 用。テーマ・目次・発表レイアウト。",
+    "keywords": "スライド 発表 日本語 presentation image design theme テーマ",
     "repository": "TypstSlideLib",
     "imports": "#import \"@preview/polylux:0.4.0\" as pl",
     "versions": [
       {
-        "version": "0.1.0",
-        "tag": "v0.1.0"
+        "version": "0.0.0",
+        "commit": "5a5042f3eac6bc85131fff4d483661efb369ebfa"
       },
       {
+        "version": "0.1.0",
+        "tag": "v0.1.0"
+      }
+    ]
+  },
+  {
+    "package": "worksheet",
+    "summary": "演習プリント用。配点集計・解答切替。",
+    "keywords": "問題集 演習 問題 解答 採点 worksheet exercise",
+    "repository": "TypstWorksheetLib",
+    "versions": [
+      {
         "version": "0.0.0",
-        "commit": "58995807a54cb7021ed6269272b9397c8c48fb7c"
+        "commit": "94ced3f62651588284e129770cfb0bc68b4ffbe1"
+      }
+    ]
+  },
+  {
+    "package": "note",
+    "summary": "学習ノート用。定義・定理・証明・コード例。",
+    "keywords": "ノート 学習 定理 技術 資料 note theorem code",
+    "repository": "TypstNoteLib",
+    "versions": [
+      {
+        "version": "0.0.0",
+        "commit": "970120e6d49853f0f79ec89ee49c6b47bd15fc5f"
       }
     ]
   }
